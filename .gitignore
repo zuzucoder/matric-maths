@@ -1,0 +1,16 @@
+# Source documents and local processing tools are retained locally; the site
+# itself runs from the generated assets and web files.
+/Grade 11 Maths/
+/Grade 12 Maths/
+/zuhayr maths+phys/
+/sources/
+/scripts/runtime/
+/tmp/
+/tests/
+*.pdf
+*.zip
+functions-memo-src-p13.png
+patterns-p*.png
+patterns-contact.jpg
+q4-memo-pages.jpg
+q4-question-pages.jpg

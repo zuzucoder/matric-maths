@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F6F3">
+  <meta name="description" content="Welcome to Grade 12 practice. Choose Maths, Physical Sciences or Life Sciences to get started.">
+  <title>Grade 12 Study Space · StudySA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="topic-data.js" defer></script>
+  <script src="subject-home.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="StudySA study home"><img class="brand-mark" src="assets/studysa-mark.svg" alt=""><span class="brand-name">StudySA</span></a>
+  </header>
+  <main class="home-main welcome-main" id="top">
+    <section class="home-hero welcome-hero">
+      <div class="home-hero-copy"><p class="eyebrow">GRADE 12 · NATIONAL SENIOR CERTIFICATE</p><h1>Welcome to StudySA.</h1><p>Choose a subject to start practising.</p></div>
+    </section>
+    <section aria-label="Choose a subject">
+      <div class="subject-cards">
+        <a class="subject-card subject-maths" href="subject.html?subject=maths">
+          <span class="subject-icon math-icon" aria-hidden="true"></span><span class="subject-arrow" aria-hidden="true">↗</span>
+          <span class="subject-card-copy"><strong>Maths</strong></span>
+          <span class="subject-card-foot"><span class="subject-count" data-subject-count="maths">10 topic areas</span><span class="subject-action">Explore Maths</span></span>
+        </a>
+        <a class="subject-card subject-physics" href="subject.html?subject=physical-sciences">
+          <span class="subject-icon physics-icon" aria-hidden="true"></span><span class="subject-arrow" aria-hidden="true">↗</span>
+          <span class="subject-card-copy"><strong>Physical Sciences</strong></span>
+          <span class="subject-card-foot"><span class="subject-count" data-subject-count="physical-sciences">20 topic areas</span><span class="subject-action">Explore Sciences</span></span>
+        </a>
+        <a class="subject-card subject-life" href="subject.html?subject=life-sciences">
+          <span class="subject-icon life-icon" aria-hidden="true"></span><span class="subject-arrow" aria-hidden="true">↗</span>
+          <span class="subject-card-copy"><strong>Life Sciences</strong></span>
+          <span class="subject-card-foot"><span class="subject-count" data-subject-count="life-sciences">25 topic areas</span><span class="subject-action">Explore Life Sciences</span></span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer><span>Grade 12 study practice</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

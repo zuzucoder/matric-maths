@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F6F3">
+  <meta name="description" content="Choose a Grade 12 subject topic to practise past-paper questions and reveal matching memos.">
+  <title>Choose a Topic · StudySA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="topic-data.js" defer></script>
+  <script src="subject-app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Back to subject home"><img class="brand-mark" src="assets/studysa-mark.svg" alt=""><span class="brand-name">StudySA</span></a>
+    <div class="top-actions"><a class="header-link" href="index.html">All subjects</a></div>
+  </header>
+  <main class="home-main subject-main" id="top">
+    <nav id="subject-breadcrumbs" class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><span>Subject</span></nav>
+    <section class="home-hero subject-hero">
+      <div class="home-hero-copy"><p id="subject-eyebrow" class="eyebrow">GRADE 12 · SUBJECT PRACTICE</p><h1 id="subject-title">Choose a topic</h1><p id="subject-intro">Choose a topic to practise questions and reveal matching memos.</p></div>
+    </section>
+    <div id="subject-sections" class="subject-sections"></div>
+    <section id="subject-empty" class="empty" hidden><h2>Subject not found</h2><p>Return to the home page and choose a subject.</p><a class="show-memo empty-link" href="index.html">Choose a subject</a></section>
+  </main>
+  <footer><span>One question at a time</span><a href="index.html">Back to subjects</a></footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F6F3">
+  <meta name="description" content="Practise mathematics questions and reveal their matched memo solutions.">
+  <title>Annuities Practice · StudySA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="annuities-question-data.js" defer></script>
+  <script src="practice.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Return to topic home"><img class="brand-mark" src="assets/studysa-mark.svg" alt=""><span class="brand-name">StudySA</span></a>
+    <div class="top-actions"><button id="print-page" class="icon-button" type="button" aria-label="Print questions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg></button><a class="header-link" href="README.md">About this practice set</a></div>
+  </header>
+
+  <main id="top">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a href="#practice">Grade 12 National Senior Certificate</a><span>›</span><span>Mathematics</span></nav>
+    <section class="page-heading" id="practice">
+      <div><h1>Annuities</h1><p class="intro">Practice each past-paper question, then reveal its matching memo.</p></div>
+      <div class="progress-card"><div><strong id="progress-count">0 of 18 complete</strong><span>Questions completed</span></div><div class="progress-track"><i id="progress-bar"></i></div></div>
+    </section>
+
+    <div class="toolbar"><label class="searchbox"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Find a year, session or question…" aria-label="Filter questions"></label><span class="entry-count"><strong>18</strong> questions</span></div>
+    <div id="cards" class="cards" aria-live="polite"></div>
+    <section id="empty" class="empty" hidden><h2>No matching questions</h2><p>Try a different year or session.</p></section>
+    <p class="source-note">Questions and memo pages are paired from the supplied Grade 12 National Senior Certificate annuities set. All memo continuation pages are included below their question.</p>
+  </main>
+  <footer><span>Grade 12 maths practice</span><a href="Grade%2011%20Maths/Annuities%20Questions.pdf" target="_blank" rel="noreferrer">Original questions PDF ↗</a></footer>
+</body>
+</html>
