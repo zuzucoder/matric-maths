@@ -23,7 +23,7 @@
   const key = `grade12-topic-${topic.id}`;
   const completed = new Set(JSON.parse(localStorage.getItem(`${key}-complete`) || '[]'));
   const saved = new Set(JSON.parse(localStorage.getItem(`${key}-saved`) || '[]'));
-  document.title = `${topic.title} · StudySA`;
+  document.title = `${topic.title} · StudyBase`;
   titleNode.textContent = topic.title;
   const subjectName = subjectNames[topic.subject] || 'Subject';
   const subjectHref = `subject.html?subject=${encodeURIComponent(topic.subject || 'maths')}`;

@@ -1,4 +1,4 @@
-# StudySA · Grade 12 Study Space
+# StudyBase · Grade 12 Study Space
 
 A sage-themed, interactive practice site for Grade 12 NSC Maths, Physical Sciences and Life Sciences. The home page lets students choose a subject, browse topics and open question-by-question practice with matching memo reveals.
 

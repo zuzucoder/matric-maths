@@ -15,7 +15,7 @@
     return;
   }
 
-  document.title = `${info.title} · Grade 12 StudySA`;
+  document.title = `${info.title} · Grade 12 StudyBase`;
   document.querySelector('.subject-hero').classList.add(`subject-hero-${subjectId}`);
   document.getElementById('subject-title').textContent = info.title;
   document.getElementById('subject-eyebrow').textContent = info.eyebrow;
