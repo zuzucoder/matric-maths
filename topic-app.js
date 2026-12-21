@@ -23,6 +23,7 @@
   const key = `grade12-topic-${topic.id}`;
   const completed = new Set(JSON.parse(localStorage.getItem(`${key}-complete`) || '[]'));
   const saved = new Set(JSON.parse(localStorage.getItem(`${key}-saved`) || '[]'));
+  let confirmedId = null;
   document.title = `${topic.title} · StudyBase`;
   titleNode.textContent = topic.title;
   const subjectName = subjectNames[topic.subject] || 'Subject';
@@ -49,8 +50,8 @@
       const mPages = item.memoPages.map((page, pageIndex) => `<figure class="memo-page"><img src="${escapeHtml(page)}" alt="${escapeHtml(item.title)} memo page ${pageIndex + 1} of ${item.memoPages.length}" loading="lazy">${item.memoPages.length > 1 ? `<figcaption>Memo page ${pageIndex + 1} of ${item.memoPages.length}</figcaption>` : ''}</figure>`).join('');
       const hasMemo = item.memoPages.length > 0;
       const memoControl = hasMemo ? `<button class="show-memo" type="button" data-memo="${index}" aria-expanded="false">${memoIcon}<span>Show memo</span><span class="chevron">⌄</span></button>` : '<span class="memo-review" role="status">Memo being checked</span>';
-      const memoPanel = hasMemo ? `<section class="memo-wrap" id="memo-${index}" hidden><div class="memo-pages" aria-label="Memo solution pages">${mPages}</div></section>` : '';
-      return `<article class="question-card" id="question-${index}"><header class="question-head"><div><h2>${escapeHtml(item.title)}</h2></div><div class="question-actions"><button class="status-button${completed.has(id) ? ' done' : ''}" type="button" data-complete="${id}" aria-pressed="${completed.has(id)}">${completed.has(id) ? '✓ Done' : 'Mark as done'}</button><button class="icon-button bookmark${saved.has(id) ? ' saved' : ''}" type="button" data-save="${id}" aria-label="${saved.has(id) ? 'Remove bookmark' : 'Bookmark question'}" aria-pressed="${saved.has(id)}">${bookmarkIcon}</button></div></header><div class="question-paper">${qPages}</div><div class="question-footer">${memoControl}</div>${memoPanel}</article>`;
+      const memoPanel = hasMemo ? `<section class="memo-wrap" id="memo-${index}" hidden><div class="memo-reveal"><div class="memo-pages" aria-label="Memo solution pages">${mPages}</div></div></section>` : '';
+      return `<article class="question-card" id="question-${index}"><header class="question-head"><div><h2>${escapeHtml(item.title)}</h2></div><div class="question-actions"><button class="status-button${completed.has(id) ? ' done' : ''}${confirmedId === id ? ' confirm-pulse' : ''}" type="button" data-complete="${id}" aria-pressed="${completed.has(id)}">${completed.has(id) ? '✓ Done' : 'Mark as done'}</button><button class="icon-button bookmark${saved.has(id) ? ' saved' : ''}" type="button" data-save="${id}" aria-label="${saved.has(id) ? 'Remove bookmark' : 'Bookmark question'}" aria-pressed="${saved.has(id)}">${bookmarkIcon}</button></div></header><div class="question-paper">${qPages}</div><div class="question-footer">${memoControl}</div>${memoPanel}</article>`;
     }).join('');
     document.getElementById('empty').hidden = visible.length > 0;
     updateProgress();
@@ -62,7 +63,13 @@
     if (memoButton) {
       const panel = document.getElementById(`memo-${memoButton.dataset.memo}`);
       const open = panel.hidden;
-      panel.hidden = !open;
+      if (open) {
+        panel.hidden = false;
+        requestAnimationFrame(() => panel.classList.add('is-open'));
+      } else {
+        panel.classList.remove('is-open');
+        window.setTimeout(() => { if (!panel.classList.contains('is-open')) panel.hidden = true; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 380);
+      }
       memoButton.setAttribute('aria-expanded', String(open));
       memoButton.querySelector('span:nth-of-type(1)').textContent = open ? 'Hide memo' : 'Show memo';
       memoButton.querySelector('.chevron').textContent = open ? '⌃' : '⌄';
@@ -71,9 +78,12 @@
     const doneButton = event.target.closest('[data-complete]');
     if (doneButton) {
       const id = doneButton.dataset.complete;
-      completed.has(id) ? completed.delete(id) : completed.add(id);
+      const isCompleting = !completed.has(id);
+      if (isCompleting) { completed.add(id); confirmedId = id; }
+      else { completed.delete(id); confirmedId = null; }
       localStorage.setItem(`${key}-complete`, JSON.stringify([...completed]));
       render();
+      if (isCompleting) window.setTimeout(() => { if (confirmedId === id) confirmedId = null; }, 620);
       return;
     }
     const saveButton = event.target.closest('[data-save]');

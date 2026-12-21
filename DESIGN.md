@@ -17,6 +17,11 @@ StudyBase is a Grade 12 South African exam practice site. The supplied StudyClix
 - Avoid oversized uppercase eyebrows, duplicate explanations, arbitrary numeric badges, decorative pills, and status labels that do not help a student act.
 - Make hover, focus, completed, bookmarked, and memo-expanded states clear and consistent. Support keyboard focus and reduced motion.
 - Preserve responsive behavior, accessible labels, and print layouts. Keep long question and memo continuation pages intact.
+- Use staged focus: present one useful next action at a time, and keep the memo reveal inside its question card. Subject and paper choices stay grouped to reduce decision load (Hick's law).
+- Confirm completion immediately with a brief pulse. Keep state feedback within the Doherty threshold: respond instantly, and keep motion short, normally below 400 ms.
+- Apply Fitts's law to touch controls: interactive targets are at least 44 × 44 px, with clear spacing and generous click areas.
+- Use quick icon crossfades with a slight blur on state changes, and reveal memo content with a clipped mask while the same question card expands.
+- Use a restrained elastic overshoot on hover and press states so elements can pass the resting position slightly, then settle. Keep movement purposeful and subtle.
 
 ## Tokens
 

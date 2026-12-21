@@ -28,6 +28,7 @@
 
   const completed = new Set(JSON.parse(localStorage.getItem('maths-annuities-complete') || '[]'));
   const saved = new Set(JSON.parse(localStorage.getItem('maths-annuities-saved') || '[]'));
+  let confirmedId = null;
   const cards = document.getElementById('cards');
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const bookmarkIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4z"/></svg>';
@@ -36,10 +37,10 @@
     const query = document.getElementById('search').value.trim().toLowerCase();
     const visible = entries.filter((item) => item.title.toLowerCase().includes(query));
     cards.innerHTML = visible.map((item) => `<article class="question-card" id="question-${item.id}">
-      <header class="question-head"><div><h2>${escapeHtml(item.title)}</h2></div><div class="question-actions"><button class="status-button${completed.has(item.id) ? ' done' : ''}" type="button" data-complete="${item.id}" aria-pressed="${completed.has(item.id)}">${completed.has(item.id) ? '✓ Done' : 'Mark as done'}</button><button class="icon-button bookmark${saved.has(item.id) ? ' saved' : ''}" type="button" data-save="${item.id}" aria-label="${saved.has(item.id) ? 'Remove bookmark' : 'Bookmark question'}" aria-pressed="${saved.has(item.id)}">${bookmarkIcon}</button></div></header>
+      <header class="question-head"><div><h2>${escapeHtml(item.title)}</h2></div><div class="question-actions"><button class="status-button${completed.has(item.id) ? ' done' : ''}${confirmedId === item.id ? ' confirm-pulse' : ''}" type="button" data-complete="${item.id}" aria-pressed="${completed.has(item.id)}">${completed.has(item.id) ? '✓ Done' : 'Mark as done'}</button><button class="icon-button bookmark${saved.has(item.id) ? ' saved' : ''}" type="button" data-save="${item.id}" aria-label="${saved.has(item.id) ? 'Remove bookmark' : 'Bookmark question'}" aria-pressed="${saved.has(item.id)}">${bookmarkIcon}</button></div></header>
       <div class="question-paper"><span class="exam-tag">DBE · NSC</span>${item.questionPages.map((page, pageIndex) => `<figure class="question-page"><img class="question-image" src="${escapeHtml(page)}" alt="${escapeHtml(item.title)} question, page ${pageIndex + 1} of ${item.questionPages.length}" loading="lazy">${item.questionPages.length > 1 ? `<figcaption>Question page ${pageIndex + 1} of ${item.questionPages.length}</figcaption>` : ''}</figure>`).join('')}</div>
       <div class="question-footer"><button class="show-memo" type="button" data-memo="${item.id}" aria-expanded="false">${memoIcon}<span>Show memo</span><span class="chevron">⌄</span></button></div>
-      <section class="memo-wrap" id="memo-${item.id}" hidden><div class="memo-pages" aria-label="Memo solution pages">${item.memos.map((page, pageIndex) => `<figure class="memo-page"><img src="assets/recolored/memos/${page}" alt="${escapeHtml(item.title)} memo, page ${pageIndex + 1} of ${item.memos.length}" loading="lazy">${item.memos.length > 1 ? `<figcaption>Memo page ${pageIndex + 1} of ${item.memos.length}</figcaption>` : ''}</figure>`).join('')}</div></section>
+      <section class="memo-wrap" id="memo-${item.id}" hidden><div class="memo-reveal"><div class="memo-pages" aria-label="Memo solution pages">${item.memos.map((page, pageIndex) => `<figure class="memo-page"><img src="assets/recolored/memos/${page}" alt="${escapeHtml(item.title)} memo, page ${pageIndex + 1} of ${item.memos.length}" loading="lazy">${item.memos.length > 1 ? `<figcaption>Memo page ${pageIndex + 1} of ${item.memos.length}</figcaption>` : ''}</figure>`).join('')}</div></div></section>
     </article>`).join('');
     document.getElementById('empty').hidden = visible.length > 0;
     updateProgress();
@@ -52,7 +53,13 @@
   function setMemo(id, show) {
     const panel = document.getElementById(`memo-${id}`);
     const card = document.getElementById(`question-${id}`);
-    panel.hidden = !show;
+    if (show) {
+      panel.hidden = false;
+      requestAnimationFrame(() => panel.classList.add('is-open'));
+    } else {
+      panel.classList.remove('is-open');
+      window.setTimeout(() => { if (!panel.classList.contains('is-open')) panel.hidden = true; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 380);
+    }
     card.querySelectorAll(`[data-memo="${id}"]`).forEach((button) => {
       button.setAttribute('aria-expanded', String(show));
       button.querySelector('span:not(.chevron)').textContent = show ? 'Hide memo' : 'Show memo';
@@ -69,9 +76,13 @@
     const completeButton = event.target.closest('[data-complete]');
     if (completeButton) {
       const id = Number(completeButton.dataset.complete);
-      completed.has(id) ? completed.delete(id) : completed.add(id);
+      const isCompleting = !completed.has(id);
+      if (isCompleting) { completed.add(id); confirmedId = id; }
+      else { completed.delete(id); confirmedId = null; }
       localStorage.setItem('maths-annuities-complete', JSON.stringify([...completed]));
-      render(); return;
+      render();
+      if (isCompleting) window.setTimeout(() => { if (confirmedId === id) confirmedId = null; }, 620);
+      return;
     }
     const saveButton = event.target.closest('[data-save]');
     if (saveButton) {
