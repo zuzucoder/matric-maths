@@ -26,9 +26,9 @@ a { color: inherit; }
 .topbar { min-height: 68px; padding: 0 clamp(20px, 5vw, 72px); display: flex; align-items: center; justify-content: space-between; background: var(--paper); border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
 .brand-mark { display: block; width: 72px; height: 72px; object-fit: contain; }
-.brand-name { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; font-family: "Manrope", "Segoe UI", system-ui, sans-serif; line-height: .92; }
+.brand-name { display: flex; flex-direction: column; align-items: center; gap: 1px; font-family: "Manrope", "Segoe UI", system-ui, sans-serif; line-height: .92; }
 .brand-study { color: #15521f; font-size: 23px; font-weight: 900; letter-spacing: .015em; }
-.brand-base { color: #319b35; font-size: 13px; font-weight: 700; letter-spacing: .39em; padding-left: 2px; }
+.brand-base { color: #319b35; font-size: 13px; font-weight: 700; letter-spacing: .39em; padding-left: 2px; transform: translateX(3px); }
 .top-actions { display: flex; align-items: center; gap: 14px; }
 .header-link { color: var(--sage-dark); font-size: 14px; font-weight: 700; text-decoration: none; }
 .header-link:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
