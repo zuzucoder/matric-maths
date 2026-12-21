@@ -44,8 +44,12 @@ main { max-width: 1200px; margin: 0 auto; padding: 25px 24px 64px; }
 .breadcrumbs span:nth-child(even) { color: var(--muted); }
 
 .eyebrow { margin: 0 0 9px; color: #D4E5D1; font-size: 12px; font-weight: 700; letter-spacing: .8px; }
-.home-hero { display: flex; align-items: center; min-height: 214px; margin: 0 0 28px; padding: 35px clamp(24px, 5vw, 54px); border-radius: 16px; background: var(--sage-dark); color: #fff; }
-.home-hero-copy { max-width: 700px; }
+.home-hero { display: flex; align-items: center; justify-content: space-between; gap: 28px; min-height: 214px; margin: 0 0 28px; padding: 35px clamp(24px, 5vw, 54px); border-radius: 16px; background: var(--sage-dark); color: #fff; }
+.home-hero-copy { flex: 1; min-width: 0; max-width: 700px; }
+.home-hero-logo { display: flex; flex: 0 0 34%; min-width: 250px; min-height: 132px; align-items: center; justify-content: center; gap: 14px; padding: 12px 18px; border: 1px solid rgb(255 255 255 / 45%); border-radius: 15px; background: #F4F6F3; box-shadow: 0 8px 22px rgb(15 35 19 / 12%); }
+.home-hero-logo img { display: block; flex: 0 0 auto; width: 106px; height: 106px; object-fit: contain; }
+.home-hero-wordmark .brand-study { font-size: 35px; }
+.home-hero-wordmark .brand-base { font-size: 19px; }
 .home-hero h1, .page-heading h1 { margin: 0; font: 700 clamp(34px, 4vw, 48px)/1.12 "Manrope", "Segoe UI", system-ui, sans-serif; letter-spacing: -.8px; }
 .home-hero p:not(.eyebrow) { margin: 12px 0 0; color: #E1EAE0; font-size: 17px; }
 .subject-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
@@ -183,6 +187,11 @@ footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
   main { padding: 18px 14px 42px; }
   .home-main { padding-top: 22px; }
   .home-hero { min-height: 180px; margin-bottom: 16px; padding: 25px 20px; border-radius: 13px; }
+  .home-hero { flex-direction: column; align-items: stretch; gap: 20px; }
+  .home-hero-logo { flex-basis: auto; min-width: 0; min-height: 110px; }
+  .home-hero-logo img { width: 84px; height: 84px; }
+  .home-hero-wordmark .brand-study { font-size: 30px; }
+  .home-hero-wordmark .brand-base { font-size: 16px; }
   .home-hero h1 { font-size: 35px; }
   .home-hero p:not(.eyebrow) { font-size: 15px; }
   .subject-card { min-height: 166px; padding: 17px; }
