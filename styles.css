@@ -35,6 +35,8 @@ a { color: inherit; }
 .icon-button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--sage-dark); cursor: pointer; transition: background .18s, border-color .18s, transform .24s cubic-bezier(.2,1.45,.4,1); }
 .icon-button:hover { transform: scale(1.06); background: var(--panel); border-color: var(--line); }
 .icon-button:active, .status-button:active, .show-memo:active { transform: scale(.96); }
+.icon-button[aria-busy="true"] svg { animation: printPreparing .72s ease-in-out infinite alternate; }
+@keyframes printPreparing { to { opacity: .5; filter: blur(1px); transform: scale(.82); } }
 .icon-button svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 main { max-width: 1200px; margin: 0 auto; padding: 25px 24px 64px; }
@@ -248,14 +250,25 @@ footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 @media print {
-  body { background: #fff; }
+  @page { size: A4 portrait; margin: 9mm; }
+  html, body { width: auto; margin: 0; background: #fff !important; color: #111; font-size: 10pt; }
   .topbar, .breadcrumbs, .toolbar, .progress-card, .question-actions, .question-footer, footer, .source-note { display: none !important; }
-  main { max-width: none; padding: 0; }
-  .question-card { break-inside: avoid; border: 0; border-bottom: 1px solid #bbb; box-shadow: none; }
-  .question-head { padding: 8px 0; }
-  .question-paper { padding: 5px; }
-  .memo-wrap, .memo-wrap[hidden] { display: block !important; break-inside: avoid; padding: 0; clip-path: none; opacity: 1; background: #fff; }
-  .memo-pages { padding: 0; border: 0; }
-  .memo-page { break-inside: avoid; }
+  main { width: auto; max-width: none; margin: 0; padding: 0; }
+  .page-heading { display: block; margin: 0 0 5mm; }
+  .page-heading h1 { color: #111; font-size: 20pt; }
+  .intro { margin-top: 2mm; color: #333; font-size: 10pt; }
+  .cards { display: block; }
+  .question-card { overflow: visible; margin: 0 0 6mm; border: 0; border-bottom: .25mm solid #aaa; border-radius: 0; background: #fff; box-shadow: none; break-inside: auto; page-break-inside: auto; }
+  .question-head { display: block; min-height: 0; padding: 0 0 2mm; break-after: avoid-page; }
+  .question-head h2 { color: #111; font-size: 11pt; }
+  .question-paper { padding: 2mm 0; border: 0; background: #fff; }
+  .question-page { margin: 0; padding: 0 0 2mm; break-inside: avoid-page; page-break-inside: avoid; }
+  .question-page + .question-page { padding-top: 1mm; border: 0; }
+  .question-image, .memo-page img { max-width: 100% !important; max-height: 275mm; width: auto; height: auto; object-fit: contain; print-color-adjust: exact; }
+  .memo-wrap, .memo-wrap[hidden] { display: block !important; overflow: visible; break-inside: auto; padding: 0; clip-path: none; opacity: 1; background: #fff; }
+  .memo-reveal { overflow: visible; }
+  .memo-pages { padding: 0; border: 0; border-radius: 0; }
+  .memo-page { padding: 0 0 2mm; break-inside: avoid-page; page-break-inside: avoid; }
+  .memo-page + .memo-page { padding-top: 2mm; }
   .memo-page figcaption { display: none; }
 }

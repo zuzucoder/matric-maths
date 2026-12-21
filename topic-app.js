@@ -94,6 +94,31 @@
       render();
     }
   });
-  document.getElementById('print-page').addEventListener('click', () => window.print());
+  document.getElementById('print-page').addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    if (button.disabled) return;
+    const panels = [...cardsNode.querySelectorAll('.memo-wrap')].map((panel) => ({ panel, hidden: panel.hidden, open: panel.classList.contains('is-open') }));
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    button.setAttribute('aria-label', 'Preparing questions and memos for print');
+    button.title = 'Preparing print…';
+    try {
+      panels.forEach(({ panel }) => { panel.hidden = false; panel.classList.add('is-open'); });
+      const images = [...cardsNode.querySelectorAll('img')];
+      images.forEach((image) => { image.loading = 'eager'; });
+      await Promise.all(images.map((image) => image.complete ? Promise.resolve() : new Promise((resolve) => {
+        image.addEventListener('load', resolve, { once: true });
+        image.addEventListener('error', resolve, { once: true });
+      })));
+      await Promise.all(images.map((image) => image.decode ? image.decode().catch(() => {}) : Promise.resolve()));
+      window.print();
+    } finally {
+      panels.forEach(({ panel, hidden, open }) => { panel.hidden = hidden; panel.classList.toggle('is-open', open); });
+      button.disabled = false;
+      button.removeAttribute('aria-busy');
+      button.setAttribute('aria-label', 'Print questions and memos');
+      button.title = 'Print questions and memos';
+    }
+  });
   render();
 })();

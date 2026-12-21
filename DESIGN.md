@@ -22,6 +22,7 @@ StudyBase is a Grade 12 South African exam practice site. The supplied StudyClix
 - Apply Fitts's law to touch controls: interactive targets are at least 44 × 44 px, with clear spacing and generous click areas.
 - Use quick icon crossfades with a slight blur on state changes, and reveal memo content with a clipped mask while the same question card expands.
 - Use a restrained elastic overshoot on hover and press states so elements can pass the resting position slightly, then settle. Keep movement purposeful and subtle.
+- Trim blank outer scan margins without cutting printed content or memo end markers. Printing waits for question and memo images to decode, prints the full study set, and allows long cards to flow across paper pages without forcing large blank gaps.
 
 ## Tokens
 

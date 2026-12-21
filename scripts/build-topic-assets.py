@@ -136,6 +136,30 @@ def separator_rows(image: Image.Image):
     return [(group[0], group[-1], float(coverage[group].max())) for group in groups if len(group) <= 12]
 
 
+def trim_outer_whitespace(image: Image.Image, padding: int = 22) -> Image.Image:
+    """Remove blank page margins while preserving a small breathing edge."""
+    rgb = np.asarray(image.convert("RGB"))
+    darkest = rgb.min(axis=2)
+    chroma = rgb.max(axis=2).astype(np.int16) - darkest.astype(np.int16)
+    ink = (darkest < 233) | ((chroma > 30) & (darkest < 250))
+    row_counts = ink.sum(axis=1)
+    row_threshold = max(7, round(image.width * 0.001))
+    active_rows = np.flatnonzero(row_counts >= row_threshold)
+    if not len(active_rows):
+        return image
+    top, bottom = int(active_rows[0]), int(active_rows[-1]) + 1
+    active = ink[top:bottom]
+    col_threshold = max(4, round((bottom - top) * 0.0008))
+    active_cols = np.flatnonzero(active.sum(axis=0) >= col_threshold)
+    if not len(active_cols):
+        return image
+    left, right = int(active_cols[0]), int(active_cols[-1]) + 1
+    box = (max(0, left - padding), max(0, top - padding), min(image.width, right + padding), min(image.height, bottom + padding))
+    if box == (0, 0, image.width, image.height):
+        return image
+    return image.crop(box)
+
+
 def render_region(page, y_top, y_bottom, dest: Path, memo: bool = False):
     width, height = page.get_size()
     # Question sheets need enough pixels for crisp text and formulae on modern
@@ -165,8 +189,9 @@ def render_region(page, y_top, y_bottom, dest: Path, memo: bool = False):
                 return False
             crop = crop.crop((0, 0, crop.width, min(crop.height, separator_bottom + 4)))
 
-    # Keep the source segment's geometry intact; whitespace and page edges carry
-    # real layout information in diagrams and multi-part worked solutions.
+    crop = trim_outer_whitespace(crop)
+
+    # Recolor blue title bands and selected blue source markup to sage green.
     pixels = np.asarray(crop.convert("RGB"))
     hsv = np.asarray(crop.convert("HSV")).copy()
     hue, saturation = hsv[:, :, 0], hsv[:, :, 1]
