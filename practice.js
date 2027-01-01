@@ -23,7 +23,11 @@
     ["2026 - September (Western Cape) - Paper 1 - Question 7 - Part 7.2",["wc-2026-p1-7-2-1.jpg","wc-2026-p1-7-2-2.jpg"],9,9],
     ["2026 - September (Gauteng) - Paper 1 - Question 6 - Part 6.2",["2026-september-gp-p1-q6-1.jpg","2026-september-gp-p1-q6-2.jpg"],10,10],
     ["2025 - September (Mpumalanga) - Paper 1 - Question 6 - Part 6.2-6.3",["2025-september-mp-p1-q6-1.jpg","2025-september-mp-p1-q6-2.jpg"],15,15],
-    ["2026 - September (Eastern Cape) - Paper 1 - Question 6 - Part 6.2-6.3",["2026-september-ec-p1-q6-1.jpg","2026-september-ec-p1-q6-2.jpg"],10,10]
+    ["2026 - September (Eastern Cape) - Paper 1 - Question 6 - Part 6.2-6.3",["2026-september-ec-p1-q6-1.jpg","2026-september-ec-p1-q6-2.jpg"],10,10],
+    ["2024 - September (Eastern Cape) - Paper 1 - Question 7 - Part 7.2-7.3",["2024-september-ec-p1-q7-1.jpg","2024-september-ec-p1-q7-2.jpg"],13,13],
+    ["2024 - September (Western Cape) - Paper 1 - Question 6 - Part 6.3",["2024-september-wc-p1-q6-1.jpg","2024-september-wc-p1-q6-2.jpg"],7,7],
+    ["2024 - September (Gauteng) - Paper 1 - Question 7 - Part 7.2",["2024-september-gp-p1-q7-1.jpg","2024-september-gp-p1-q7-2.jpg"],10,10],
+    ["2024 - September (KwaZulu-Natal) - Paper 1 - Question 6 - Part 6.2-6.3",["2024-september-kzn-p1-q6-1.jpg","2024-september-kzn-p1-q6-2.jpg"],11,11]
   ].map(([title, memos, questionMarks, memoMarks], index) => {
     const questionPages = questionRecords.get(title);
     if (!questionPages?.length) throw new Error(`Missing source crop for ${title}`);
