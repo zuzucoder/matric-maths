@@ -54,7 +54,7 @@ function setupQuestionPrinting(topic, entries) {
     actions.hidden = picker.hidden = !active;
     find('h2').textContent = active ? 'Print specific questions' : 'Print questions';
     status.textContent = '';
-    if (active) search.focus();
+    if (active) (boxes.find(box => !box.parentElement.hidden) || search).focus();
     else all.focus();
   }
   search.oninput = () => {
@@ -83,7 +83,15 @@ function setupQuestionPrinting(topic, entries) {
   // Use a separate print layout so search, progress and revealed memos stay intact.
   const sheet = document.createElement('div');
   sheet.className = 'print-sheet';
-  window.addEventListener('afterprint', () => sheet.remove());
+  // iOS can fire afterprint before AirPrint finishes rendering its preview.
+  // Keep the selected pages available until the student interacts with the site again.
+  function releaseSheet() {
+    document.body.classList.remove('printing-questions');
+    sheet.remove();
+    sheet.replaceChildren();
+    document.removeEventListener('pointerdown', releaseSheet, true);
+    document.removeEventListener('keydown', releaseSheet, true);
+  }
   let pending;
   dialog.onclose = () => {
     pending = null;
@@ -130,7 +138,12 @@ function setupQuestionPrinting(topic, entries) {
     if (pending !== job || !dialog.open) return;
     sheet.replaceChildren(...pages);
     document.body.append(sheet);
+    document.body.classList.add('printing-questions');
     dialog.close();
+    // Let the browser apply the print state before taking a snapshot.
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    document.addEventListener('pointerdown', releaseSheet, true);
+    document.addEventListener('keydown', releaseSheet, true);
     window.print();
   }
 }

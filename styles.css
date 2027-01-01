@@ -315,9 +315,9 @@ footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .print-actions { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
 .print-dialog [role=status]:not(:empty) { margin: 10px 0; font-size: 14px; color: var(--muted); }
 @media print {
-  .print-dialog, body:has(> .print-sheet) > :not(.print-sheet) { display: none !important; }
+  .print-dialog, body.printing-questions > :not(.print-sheet) { display: none !important; }
   .print-sheet { display: block; }
-  .print-sheet figure { margin: 0; padding: 0 0 5mm; break-inside: avoid; }
+  .print-sheet figure { margin: 0; padding: 0 0 5mm; page-break-inside: avoid; break-inside: avoid; }
   .print-sheet figcaption { font-size: 10pt; font-weight: 700; padding-bottom: 2mm; }
   .print-sheet img { display: block; max-width: 100%; max-height: 248mm; margin: auto; object-fit: contain; }
 }
