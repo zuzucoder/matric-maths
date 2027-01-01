@@ -19,12 +19,16 @@
     ['2020 - November - Paper 1 - Question 6 - Part 6.1', ['m15-01.jpg'], 6, 6],
     ['2020 - November - Paper 1 - Question 6 - Part 6.3', ['m16-01.jpg', 'm16-02.jpg'], 7, 7],
     ['2019 - May/June - Paper 1 - Question 6 - Part 6.2', ['m17-01.jpg', 'm17-02.jpg', 'm17-03.jpg'], 9, 9],
-    ['2019 - November - Paper 1 - Question 6 - Part 6.2', ['m18-01.jpg', 'm18-02.jpg', 'm18-03.jpg', 'm18-04.jpg'], 9, 9]
+    ['2019 - November - Paper 1 - Question 6 - Part 6.2', ['m18-01.jpg', 'm18-02.jpg', 'm18-03.jpg', 'm18-04.jpg'], 9, 9],
+    ["2026 - September (Western Cape) - Paper 1 - Question 7 - Part 7.2",["wc-2026-p1-7-2-1.jpg","wc-2026-p1-7-2-2.jpg"],9,9]
   ].map(([title, memos, questionMarks, memoMarks], index) => {
     const questionPages = questionRecords.get(title);
     if (!questionPages?.length) throw new Error(`Missing source crop for ${title}`);
     return { id: index + 1, title, questionPages, memos, questionMarks, memoMarks };
   });
+
+  // Keep existing progress IDs stable while showing the newest paper first.
+  entries.sort((a, b) => Number(b.title.slice(0, 4)) - Number(a.title.slice(0, 4)));
 
   const completed = new Set(JSON.parse(localStorage.getItem('maths-annuities-complete') || '[]'));
   const saved = new Set(JSON.parse(localStorage.getItem('maths-annuities-saved') || '[]'));
