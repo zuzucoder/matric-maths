@@ -31,7 +31,7 @@
 
   const makeCard = (topic) => `<a class="subject-topic-card" href="topic.html?topic=${encodeURIComponent(topic.id)}"><span class="subject-topic-copy"><strong>${topic.title}</strong><small>${topic.questions.length} questions</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>`;
   const renderPaperCard = (title, detail, items, extra = '') => `<section class="life-paper-card"><header class="life-paper-header"><h2>${title}</h2><span>${detail}</span></header><div class="life-paper-content"><div class="subject-topic-list">${items.map(makeCard).join('')}${extra}</div></div></section>`;
-  const annuityCard = `<a class="subject-topic-card annuity-subtopic" href="annuities.html"><span class="subject-topic-copy"><strong>Annuities</strong><small>19 questions</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>`;
+  const annuityCard = `<a class="subject-topic-card annuity-subtopic" href="annuities.html"><span class="subject-topic-copy"><strong>Annuities</strong><small>21 questions</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>`;
   const renderGroup = ([section, items]) => {
     return `<section class="subject-topic-group"><header class="subject-group-heading"><h2>${section}</h2><span class="group-count">${items.length} ${items.length === 1 ? 'topic' : 'topics'}</span></header><div class="subject-topic-list">${items.map(makeCard).join('')}</div></section>`;
   };

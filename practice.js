@@ -20,7 +20,9 @@
     ['2020 - November - Paper 1 - Question 6 - Part 6.3', ['m16-01.jpg', 'm16-02.jpg'], 7, 7],
     ['2019 - May/June - Paper 1 - Question 6 - Part 6.2', ['m17-01.jpg', 'm17-02.jpg', 'm17-03.jpg'], 9, 9],
     ['2019 - November - Paper 1 - Question 6 - Part 6.2', ['m18-01.jpg', 'm18-02.jpg', 'm18-03.jpg', 'm18-04.jpg'], 9, 9],
-    ["2026 - September (Western Cape) - Paper 1 - Question 7 - Part 7.2",["wc-2026-p1-7-2-1.jpg","wc-2026-p1-7-2-2.jpg"],9,9]
+    ["2026 - September (Western Cape) - Paper 1 - Question 7 - Part 7.2",["wc-2026-p1-7-2-1.jpg","wc-2026-p1-7-2-2.jpg"],9,9],
+    ["2026 - September (Gauteng) - Paper 1 - Question 6 - Part 6.2",["2026-september-gp-p1-q6-1.jpg","2026-september-gp-p1-q6-2.jpg"],10,10],
+    ["2025 - September (Mpumalanga) - Paper 1 - Question 6 - Part 6.2-6.3",["2025-september-mp-p1-q6-1.jpg","2025-september-mp-p1-q6-2.jpg"],15,15]
   ].map(([title, memos, questionMarks, memoMarks], index) => {
     const questionPages = questionRecords.get(title);
     if (!questionPages?.length) throw new Error(`Missing source crop for ${title}`);
