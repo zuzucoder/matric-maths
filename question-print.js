@@ -1,3 +1,18 @@
+// Only the reviewed provincial imports qualify. Older Studyclix pages and
+// unknown sources stay unbranded, including the numbered Annuities files.
+function addMemoWatermark(image) {
+  const path = image.getAttribute('src');
+  const provincial = /^assets\/topic-practice\/[^/]+\/(?:2024-september-(?:ec|gp|kzn|wc)-p[12]|2025-september-mp-p[12]|2026-september-(?:ec-p[12]|gp-p1|kzn-p2|wc-p1))\/memos\//;
+  const annuity = /^assets\/recolored\/memos\/(?:2024-september-(?:ec|gp|kzn|wc)-p1-q[67]|2025-september-mp-p1-q6|2026-september-(?:ec|gp)-p1-q[67]|wc-2026-p1-7-2)-[12]\.jpg$/;
+  if (!provincial.test(path) && !annuity.test(path)) return;
+
+  const mark = new Image();
+  mark.className = 'memo-watermark';
+  mark.alt = 'studybase.co.za';
+  mark.src = 'assets/studybase-url.svg';
+  image.after(mark);
+}
+
 // Both practice views pass the full topic, independent of the on-screen filter.
 function setupQuestionPrinting(topic, entries) {
   const trigger = document.getElementById('print-page');
@@ -110,6 +125,7 @@ function setupQuestionPrinting(topic, entries) {
           const image = new Image();
           image.src = path;
           figure.append(caption, image);
+          if (type === 'Memo') addMemoWatermark(image);
           pages.push(figure);
         });
       }
@@ -119,8 +135,7 @@ function setupQuestionPrinting(topic, entries) {
     status.textContent = 'Preparing print…';
     [options, picker, actions, include].forEach(el => { el.inert = true; });
     try {
-      await Promise.all(pages.map(page => {
-        const image = page.querySelector('img');
+      await Promise.all(pages.flatMap(page => [...page.querySelectorAll('img')]).map(image => {
         return new Promise((resolve, reject) => {
           image.onload = resolve;
           image.onerror = reject;

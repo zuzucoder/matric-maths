@@ -321,3 +321,23 @@ footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .print-sheet figcaption { font-size: 10pt; font-weight: 700; padding-bottom: 2mm; }
   .print-sheet img { display: block; max-width: 100%; max-height: 248mm; margin: auto; object-fit: contain; }
 }
+
+/* Keep the URL in the paper margin, clear of answers and page captions. */
+.memo-page img.memo-watermark,
+.print-sheet img.memo-watermark {
+  display: block;
+  width: clamp(110px, 21%, 198px);
+  height: auto;
+  margin: 10px 0 0;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+@media print {
+  .memo-page img.memo-watermark, .print-sheet img.memo-watermark {
+    width: 40mm;
+    margin-top: 2mm;
+    page-break-before: avoid;
+    break-before: avoid;
+  }
+  .memo-page img:not(.memo-watermark) { max-height: 260mm; }
+}

@@ -53,6 +53,7 @@
       const memoPanel = hasMemo ? `<section class="memo-wrap" id="memo-${index}" hidden><div class="memo-reveal"><div class="memo-pages" aria-label="Memo solution pages">${mPages}</div></div></section>` : '';
       return `<article class="question-card" id="question-${index}"><header class="question-head"><div><h2>${escapeHtml(item.title)}</h2></div><div class="question-actions"><button class="status-button${completed.has(id) ? ' done' : ''}${confirmedId === id ? ' confirm-pulse' : ''}" type="button" data-complete="${id}" aria-pressed="${completed.has(id)}">${completed.has(id) ? '✓ Done' : 'Mark as done'}</button><button class="icon-button bookmark${saved.has(id) ? ' saved' : ''}" type="button" data-save="${id}" aria-label="${saved.has(id) ? 'Remove bookmark' : 'Bookmark question'}" aria-pressed="${saved.has(id)}">${bookmarkIcon}</button></div></header><div class="question-paper">${qPages}</div><div class="question-footer">${memoControl}</div>${memoPanel}</article>`;
     }).join('');
+    cardsNode.querySelectorAll('.memo-page > img').forEach(addMemoWatermark);
     document.getElementById('empty').hidden = visible.length > 0;
     updateProgress();
   }

@@ -53,6 +53,7 @@
       <div class="question-footer"><button class="show-memo" type="button" data-memo="${item.id}" aria-expanded="false">${memoIcon}<span>Show memo</span><span class="chevron">⌄</span></button></div>
       <section class="memo-wrap" id="memo-${item.id}" hidden><div class="memo-reveal"><div class="memo-pages" aria-label="Memo solution pages">${item.memos.map((page, pageIndex) => `<figure class="memo-page"><img src="assets/recolored/memos/${page}" alt="${escapeHtml(item.title)} memo, page ${pageIndex + 1} of ${item.memos.length}" loading="lazy">${item.memos.length > 1 ? `<figcaption>Memo page ${pageIndex + 1} of ${item.memos.length}</figcaption>` : ''}</figure>`).join('')}</div></div></section>
     </article>`).join('');
+    cards.querySelectorAll('.memo-page > img').forEach(addMemoWatermark);
     document.getElementById('empty').hidden = visible.length > 0;
     updateProgress();
   }
