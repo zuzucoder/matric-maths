@@ -1,0 +1,48 @@
+.account-button {
+  background: var(--sage-dark);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.account-button:hover { background: var(--sage); }
+.account-dialog {
+  width: min(420px, 94vw);
+  padding: clamp(20px, 5vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--text);
+  box-shadow: 0 18px 60px #11251c33;
+}
+.account-dialog::backdrop { background: #14251ca8; }
+.account-dialog .icon-button { float: right; font-size: 26px; margin: -6px -8px 0 0; }
+.account-dialog h2 { font-size: 23px; line-height: 1.35; margin: 0; }
+.account-dialog p { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.account-dialog label { font-size: 14px; font-weight: 700; }
+.account-dialog input {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  margin: 5px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: 400;
+}
+.account-dialog [role=status] { color: var(--sage-dark); font-weight: 600; }
+.account-dialog .account-button { width: 100%; font-size: 16px; }
+.account-links { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 12px; }
+.account-links button { background: transparent; border: none; padding: 8px 0; font-size: 14px; color: var(--teal); cursor: pointer; font-weight: 700; }
+.account-links button:hover { text-decoration: underline; }
+.account-dialog button:disabled { opacity: .6; cursor: wait; }
+@media (max-width: 580px) {
+  .topbar { flex-wrap: wrap; }
+  .top-actions { margin-left: auto; padding-block: 4px; gap: 8px; }
+  .top-actions .header-link { max-width: 80px; line-height: 1.25; }
+  .topbar .account-button { padding: 9px 12px; }
+}
+@media print { .account-dialog { display: none !important; } }

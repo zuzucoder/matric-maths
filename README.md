@@ -19,3 +19,17 @@ The topic directory contains 55 topic sets: 10 Maths, 20 Physical Sciences and 2
 The two Number Patterns questions without matching memo sections are left out rather than paired speculatively; memo-only sections with no supplied question image are also omitted. The supplied Definitions PDF is used for both question and memo extraction, with page headings used to separate the two.
 
 Source PDFs remain in their original folders (the Definitions PDF is copied under `sources/`). Recolored and cropped practice images are written under `assets/topic-practice/` so source files stay untouched.
+
+## StudyBase accounts
+
+All four pages use Supabase Auth through the pinned browser SDK in vendor/.
+Enable email sign-ups and email confirmation. In Supabase Authentication
+→ URL Configuration, set the Site URL to https://studybase.co.za/ and
+allow that address for confirmation and password reset redirects.
+Configure custom SMTP for delivery to students outside the project team.
+Use only the publishable key in this static site.
+
+The account button opens sign-in, registration, password recovery and
+sign-out for the current browser. Practice remains public. Saved questions
+and progress use the existing browser storage and are shared across accounts
+on the same browser. Signing out does not erase them.
